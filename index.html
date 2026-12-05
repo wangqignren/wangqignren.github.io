@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人简历</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@300;400;600;700;900&family=Ma+Shan+Zheng&display=swap">
+<style>
+/* ============================================================
+   主题变量：宣纸 / 墨夜 双主题
+   ============================================================ */
+:root{
+  --paper:#f1e9d6; --paper-2:#e9ddc2; --ink:#26221b; --ink-soft:#5a4f3e;
+  --line:rgba(90,79,62,.28); --cinnabar:#9c3a2c; --gold:#a87f38; --gold-soft:#cdb078;
+  --card:rgba(252,247,235,.82); --shadow:0 18px 50px rgba(60,45,25,.16); --seal:#9c3a2c;
+}
+[data-theme="night"]{
+  --paper:#171512; --paper-2:#211d18; --ink:#e9dcc0; --ink-soft:#b3a486;
+  --line:rgba(233,220,192,.22); --card:rgba(38,33,26,.66);
+  --shadow:0 18px 50px rgba(0,0,0,.45); --gold-soft:#caa85e;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Serif SC","STSong","Songti SC",serif;
+  background:var(--paper); color:var(--ink); line-height:1.8;
+  overflow-x:hidden; transition:background .5s,color .5s;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(circle at 20% 10%,rgba(168,127,56,.08),transparent 40%),
+    radial-gradient(circle at 85% 80%,rgba(79,107,115,.08),transparent 45%);
+}
+img{max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+/* ============================================================
+   顶部导航
+   ============================================================ */
+nav{position:sticky;top:0;z-index:60;backdrop-filter:blur(12px);
+  background:color-mix(in srgb,var(--paper) 72%,transparent);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px;max-width:1120px;margin:0 auto;padding:0 24px;gap:16px}
+.brand{font-family:"Ma Shan Zheng",cursive;font-size:22px;letter-spacing:2px;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.brand .seal{width:30px;height:30px;background:var(--seal);color:#fff;border-radius:6px;display:grid;place-items:center;font-size:16px;font-weight:700}
+.nav-links{display:flex;gap:16px;font-size:14px;letter-spacing:2px}
+section[id^="sec-"]{scroll-margin-top:72px}
+.nav-links a{color:var(--ink-soft);transition:color .25s;white-space:nowrap;padding:9px 4px;border-radius:6px}
+.nav-links a:hover,.nav-links a.on{color:var(--cinnabar);background:rgba(156,58,44,.06)}
+.nav-links a:active{background:rgba(156,58,44,.14)}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.icon-btn{width:36px;height:36px;border:1px solid var(--line);background:transparent;border-radius:50%;color:var(--ink);cursor:pointer;font-size:16px;display:grid;place-items:center;transition:all .25s}
+.icon-btn:hover{border-color:var(--gold);color:var(--gold)}
+@media(max-width:900px){.nav-links{display:none}}
+
+/* ============================================================
+   首屏 · 山水画卷（可拨弄云层 + 山头节点）
+   ============================================================ */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:url('shanshui.png') center center / cover no-repeat;opacity:.45}
+.hero-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(241,233,214,.35) 0%,rgba(241,233,214,.1) 45%,rgba(241,233,214,.55) 100%)}
+.hero-inner{position:relative;z-index:3;text-align:center;padding:0 24px;display:flex;flex-direction:column;align-items:center}
+.hero-kicker{letter-spacing:8px;color:var(--gold);font-size:14px;margin-bottom:16px}
+
+/* 照片位 */
+.avatar{width:118px;height:118px;border-radius:50%;border:2px dashed var(--gold-soft);background:var(--paper-2);
+  display:grid;place-items:center;overflow:hidden;margin-bottom:20px;color:var(--ink-soft);font-size:12.5px;letter-spacing:2px;line-height:1.6;text-align:center}
+.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+.hero-name{font-family:"Ma Shan Zheng",cursive;font-size:clamp(40px,7vw,64px);letter-spacing:8px}
+.hero-zi{margin-top:10px;color:var(--ink-soft);letter-spacing:3px;font-size:clamp(14px,2vw,17px)}
+.hero-tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.hero-tags span{border:1px solid var(--line);padding:7px 15px;border-radius:20px;font-size:13px;color:var(--ink-soft);background:var(--card)}
+.motto{position:absolute;left:50%;bottom:74px;transform:translateX(-50%);z-index:3;font-family:"Ma Shan Zheng",cursive;
+  font-size:clamp(15px,2.2vw,20px);letter-spacing:3px;color:var(--ink);opacity:.72;text-align:center;width:min(760px,86vw);transition:opacity .6s}
+.hero-hint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);z-index:3;font-size:13px;letter-spacing:3px;color:var(--ink-soft);opacity:.85;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* 云层：可拖拽拨弄 */
+.cloud{position:absolute;z-index:2;width:130px;height:46px;cursor:grab;user-select:none;touch-action:none;filter:blur(.4px)}
+.cloud.drag{cursor:grabbing;transition:none}
+.cloud::before,.cloud::after{content:"";position:absolute;background:rgba(255,253,247,.86);border-radius:50%}
+.cloud::before{width:70px;height:52px;left:18px;top:-12px}
+.cloud::after{width:56px;height:40px;right:14px;top:0}
+.cloud .c3{position:absolute;width:50px;height:34px;background:rgba(255,253,247,.8);border-radius:50%;left:56px;top:6px}
+.cloud.c1{left:12%;top:22%}
+.cloud.c2{left:58%;top:16%;width:160px}
+.cloud.c3{left:34%;top:60%;width:110px}
+
+/* 山头节点 */
+.mtn-node{position:absolute;z-index:4;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;background:none;border:none;cursor:pointer}
+.mtn-node .dot{width:16px;height:16px;border-radius:50%;background:var(--cinnabar);border:2px solid #fdf6e8;box-shadow:0 0 0 4px rgba(156,58,44,.18);position:relative}
+.mtn-node .dot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid var(--cinnabar);animation:ripple 2.4s ease-out infinite}
+@keyframes ripple{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+.mtn-node .nlabel{font-size:13px;letter-spacing:2px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 12px;white-space:nowrap;backdrop-filter:blur(4px)}
+.mtn-node:hover .nlabel{color:var(--cinnabar);border-color:var(--cinnabar)}
+.mtn-node:hover .dot{background:var(--gold)}
+@media(max-width:680px){.mtn-node .nlabel{font-size:11px;padding:3px 9px}}
+/* 窄屏重排节点：绕开中轴的照片与姓名 */
+@media(max-width:680px){
+  .mtn-node[data-sec="about"]{left:14%!important;top:48%!important}
+  .mtn-node[data-sec="edu"]{left:18%!important;top:31%!important}
+  .mtn-node[data-sec="exp"]{left:50%!important;top:21%!important}
+  .mtn-node[data-sec="skills"]{left:82%!important;top:31%!important}
+  .mtn-node[data-sec="certs"]{left:86%!important;top:48%!important}
+  .mtn-node[data-sec="contact"]{left:50%!important;top:86%!important}
+  .motto{display:none}          /* 窄屏底部空间让给「传书」入口 */
+  .hero-hint{bottom:14px}
+}
+
+/* ============================================================
+   资料长卷
+   ============================================================ */
+.section{padding:84px 0;position:relative}
+.section:nth-child(even){background:color-mix(in srgb,var(--paper-2) 40%,transparent)}
+.sec-head{text-align:center;margin-bottom:38px}
+.sec-head h2{font-family:"Ma Shan Zheng",cursive;font-size:clamp(28px,4vw,36px);letter-spacing:5px}
+.sec-head .sub{margin-top:8px;color:var(--gold);letter-spacing:3px;font-size:14px}
+.section.hl{animation:flash 1.6s ease}
+@keyframes flash{0%{background:color-mix(in srgb,var(--gold) 16%,transparent)}100%{background:transparent}}
+
+/* 个人信息 */
+.info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.info-card{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;gap:14px;align-items:flex-start}
+.info-card .ic-icon{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;font-size:18px;background:var(--card);flex:0 0 auto}
+.info-card .ic-label{font-size:12.5px;color:var(--gold);letter-spacing:2px;margin-bottom:4px}
+.info-card .ic-value{font-size:16px;font-weight:600;word-break:break-all}
+.info-card .ic-sub{font-size:12.5px;color:var(--ink-soft);margin-top:4px}
+.intro{margin-top:22px;background:var(--paper-2);border:1px solid var(--line);border-radius:18px;padding:24px 26px;font-size:15px;color:var(--ink-soft);line-height:2}
+
+/* 教育背景 */
+.edu-list{display:flex;flex-direction:column;gap:18px;max-width:860px;margin:0 auto}
+.edu-card{background:var(--paper-2);border:1px solid var(--line);border-radius:18px;padding:24px 26px;position:relative;overflow:hidden}
+.edu-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(180deg,var(--gold),var(--cinnabar))}
+.edu-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.edu-school{font-size:19px;font-weight:700;letter-spacing:1px}
+.edu-major{font-size:14px;color:var(--ink-soft);margin-top:4px}
+.edu-time{font-size:13px;color:var(--gold);letter-spacing:1px;white-space:nowrap}
+.edu-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.edu-tags span{font-size:12.5px;border:1px solid var(--line);border-radius:14px;padding:4px 11px;color:var(--ink-soft);background:var(--card)}
+.edu-points{margin-top:14px;padding-left:2px}
+.edu-points li{list-style:none;font-size:14px;color:var(--ink-soft);padding-left:16px;position:relative;margin-bottom:6px}
+.edu-points li::before{content:"";position:absolute;left:2px;top:12px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+
+/* 经历时间轴 */
+.timeline{position:relative;max-width:800px;margin:0 auto}
+.timeline::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl-item{position:relative;padding:0 0 34px 30px}
+.tl-dot{position:absolute;left:-6px;top:8px;width:14px;height:14px;border-radius:50%;background:var(--cinnabar);border:3px solid var(--paper)}
+.tl-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap}
+.tl-title{font-size:17px;font-weight:700}
+.tl-org{font-size:13.5px;color:var(--gold);letter-spacing:1px;margin-top:2px}
+.tl-time{font-size:12.5px;color:var(--ink-soft);white-space:nowrap}
+.tl-points{margin-top:10px}
+.tl-points li{list-style:none;font-size:14px;color:var(--ink-soft);padding-left:16px;position:relative;margin-bottom:6px}
+.tl-points li::before{content:"";position:absolute;left:2px;top:12px;width:5px;height:5px;border-radius:50%;background:var(--cinnabar);opacity:.7}
+.tl-points b{color:var(--cinnabar);font-weight:600}
+
+/* 技能 */
+.skill-block{margin-bottom:28px}
+.skill-block h3{font-size:18px;letter-spacing:2px;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.skill-block h3::before{content:"";width:18px;height:2px;background:var(--cinnabar)}
+.skill-row{margin-bottom:14px}
+.skill-row .top{display:flex;justify-content:space-between;font-size:15px;margin-bottom:7px}
+.skill-row .top .pct{color:var(--gold)}
+.bar{height:8px;border-radius:6px;background:var(--paper-2);overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,var(--gold),var(--cinnabar))}
+.tag-cloud{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.tag{border:1px solid var(--line);padding:7px 15px;border-radius:20px;font-size:14px;color:var(--ink-soft);background:var(--card)}
+
+/* 证书奖项 */
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.cert-card{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.cert-img{aspect-ratio:4/3;background:var(--card);display:grid;place-items:center;color:var(--ink-soft);font-size:12.5px;letter-spacing:2px;border-bottom:1px dashed var(--line);text-align:center;line-height:1.7}
+.cert-img img{width:100%;height:100%;object-fit:cover;display:block}
+.cert-body{padding:16px 18px;flex:1;display:flex;flex-direction:column}
+.cert-name{font-size:16px;font-weight:700}
+.cert-org{font-size:13px;color:var(--gold);margin-top:4px}
+.cert-meta{font-size:12.5px;color:var(--ink-soft);margin-top:8px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cert-badge{align-self:flex-start;margin-top:10px;font-size:12px;color:var(--cinnabar);border:1px solid var(--cinnabar);border-radius:12px;padding:2px 9px}
+
+/* 联系方式 */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.contact-item{display:flex;align-items:center;gap:14px;background:var(--paper-2);border:1px solid var(--line);border-radius:16px;padding:18px}
+.contact-item .ci-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:var(--card);flex:0 0 auto}
+.contact-item .ci-label{font-size:13px;color:var(--gold);letter-spacing:2px}
+.contact-item .ci-value{font-size:15px;word-break:break-all}
+.copy-btn{margin-left:auto;border:1px solid var(--line);background:transparent;color:var(--ink-soft);border-radius:10px;padding:7px 12px;cursor:pointer;font-size:13px;flex:0 0 auto}
+.copy-btn:hover{border-color:var(--cinnabar);color:var(--cinnabar)}
+.leave{margin-top:24px;background:var(--paper-2);border:1px dashed var(--line);border-radius:18px;padding:24px}
+.leave textarea{width:100%;min-height:84px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;font-family:inherit;font-size:14px;color:var(--ink);resize:vertical}
+.leave .row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:14px;flex-wrap:wrap}
+.leave .hint{font-size:13px;color:var(--ink-soft)}
+.btn-ghost{border:1px solid var(--line);background:transparent;color:var(--ink-soft);border-radius:20px;padding:9px 18px;font-size:13px;cursor:pointer;font-family:inherit;transition:all .25s}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.foot{text-align:center;padding:40px 24px 56px;font-size:13px;color:var(--ink-soft);letter-spacing:2px}
+
+/* ============================================================
+   转场遮罩：动态模糊 · 山河运转
+   ============================================================ */
+#veil{position:fixed;inset:0;z-index:100;pointer-events:none;opacity:0;transition:opacity .35s ease;--ox:50%;--oy:50%}
+#veil.on{opacity:1}
+.veil-base{position:absolute;inset:0;background:radial-gradient(circle at var(--ox) var(--oy),rgba(241,233,214,.96) 0%,rgba(233,221,194,.92) 45%,rgba(200,186,158,.95) 100%);backdrop-filter:blur(2px)}
+.veil-mist{position:absolute;inset:-20% -10%;background:repeating-linear-gradient(100deg,rgba(255,252,244,0) 0px,rgba(255,252,244,.35) 14px,rgba(120,110,90,.12) 28px,rgba(255,252,244,0) 46px);mix-blend-mode:soft-light;filter:blur(6px)}
+#veil.on .veil-mist{animation:mistMove 1.1s linear infinite}
+@keyframes mistMove{from{transform:translateX(-8%)}to{transform:translateX(8%)}}
+.veil-mount{position:absolute;left:0;right:0;bottom:0;height:42%;opacity:.18}
+.veil-mount svg{width:200%;height:100%;display:block}
+#veil.on .vm-back{animation:rush 1.1s linear infinite}
+#veil.on .vm-front{animation:rush .7s linear infinite reverse}
+@keyframes rush{from{transform:translateX(0)}to{transform:translateX(-25%)}}
+.veil-title{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:"Ma Shan Zheng",cursive;font-size:clamp(26px,4vw,40px);letter-spacing:6px;color:var(--ink);opacity:0}
+#veil.on .veil-title{animation:veilTitle .8s ease forwards}
+@keyframes veilTitle{0%{opacity:0;filter:blur(10px);letter-spacing:14px}40%{opacity:1;filter:blur(0)}100%{opacity:1}}
+
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:12px 24px;border-radius:30px;font-size:14px;opacity:0;pointer-events:none;transition:all .3s;z-index:80}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ============================================================
+   就地编辑：文字可点、图片可换、条目可增删
+   ============================================================ */
+.ed{border-radius:4px;outline:none;transition:background .18s,box-shadow .18s;cursor:text;
+    box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ed:hover{background:rgba(156,58,44,.075);box-shadow:0 0 0 3px rgba(156,58,44,.075)}
+.ed.editing{background:rgba(255,250,240,.96);box-shadow:0 0 0 1.5px var(--cinnabar),0 6px 18px rgba(60,45,30,.10)}
+.ed:empty:hover::before{content:"点击填写";opacity:.42;font-size:.92em}
+
+[data-img]{cursor:pointer;position:relative}
+[data-img]:hover::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;
+  box-shadow:inset 0 0 0 2px rgba(156,58,44,.55);pointer-events:none}
+.avatar[data-img]:hover{filter:saturate(1.05)}
+
+.info-card,.cert-card,.contact-item,.skill-block,.tl-card{position:relative}
+.del-btn,.mini-del{
+  position:absolute;top:8px;right:8px;width:22px;height:22px;line-height:1;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);
+  font-size:11px;opacity:0;transition:opacity .2s,color .2s,border-color .2s;cursor:pointer;z-index:3}
+.info-card:hover .del-btn,.edu-card:hover .del-btn,.cert-card:hover .del-btn,
+.contact-item:hover .del-btn,.skill-block:hover .del-btn,.tl-card:hover .del-btn{opacity:1}
+.del-btn:hover,.mini-del:hover{color:#fff;background:var(--cinnabar);border-color:var(--cinnabar)}
+.mini-del{position:static;width:18px;height:18px;font-size:10px;margin-left:6px;
+  vertical-align:middle;opacity:.35}
+li:hover .mini-del,.skill-row:hover .mini-del{opacity:1}
+
+.add-bar{grid-column:1/-1;text-align:center;margin:6px 0 2px}
+.add-bar.inner{text-align:left;margin:6px 0 0}
+.add-btn,.mini-add{
+  border:1px dashed var(--line);background:transparent;color:var(--ink-soft);
+  border-radius:30px;padding:6px 14px;font-size:12.5px;cursor:pointer;
+  transition:color .2s,border-color .2s,background .2s}
+.add-btn:hover,.mini-add:hover{color:var(--cinnabar);border-color:var(--cinnabar);background:rgba(156,58,44,.05)}
+.mini-add{width:24px;height:24px;padding:0;border-radius:50%;line-height:1;margin-left:6px;vertical-align:middle}
+
+.cert-img{position:relative}
+.cert-img img{display:block;width:100%;height:100%;object-fit:cover}
+
+.edit-hint{
+  position:fixed;left:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;
+  background:rgba(253,246,232,.92);border:1px solid var(--line);border-radius:30px;
+  padding:8px 10px 8px 16px;font-size:12.5px;color:var(--ink-soft);
+  box-shadow:0 8px 24px rgba(60,45,30,.10);backdrop-filter:blur(6px)}
+[data-theme="night"] .edit-hint{background:rgba(32,29,24,.9);color:#cdbfa4;border-color:#463f33}
+.hint-btn{border:1px solid var(--line);background:transparent;color:inherit;border-radius:20px;
+  padding:4px 10px;font-size:12px;cursor:pointer;transition:.2s}
+.hint-btn:hover{color:var(--cinnabar);border-color:var(--cinnabar)}
+@media (max-width:680px){.edit-hint{font-size:11px;left:10px;bottom:10px;padding:6px 8px 6px 12px}}
+
+/* ============================================================
+   水墨指针层：墨点 + 洇散拖尾 + 磁吸 + 击水涟漪
+   ============================================================ */
+#inkLayer{position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:95;pointer-events:none!important;mix-blend-mode:multiply}
+[data-theme="night"] #inkLayer{mix-blend-mode:screen;opacity:.85}
+
+/* 启用墨笔指针时隐藏原生指针（仅精细指针设备） */
+@media (hover:hover) and (pointer:fine){
+  html.ink-cursor,html.ink-cursor *{cursor:none!important}
+  html.ink-cursor input,html.ink-cursor textarea{cursor:text!important}
+}
+
+/* 可点元素标记：仅用于笔尖命中判定，不产生任何位移，保证“看到的就是点到的地方” */
+
+/* 悬停墨晕：光随指针在卡片上洇开 */
+.wash{position:relative}
+.wash::after{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+  transition:opacity .5s ease;
+  background:radial-gradient(200px circle at var(--wx,50%) var(--wy,50%),
+    color-mix(in srgb,var(--ink) 14%,transparent) 0%,
+    color-mix(in srgb,var(--ink) 5%,transparent) 42%,
+    transparent 72%);
+}
+.wash:hover::after{opacity:1}
+[data-theme="night"] .wash::after{
+  background:radial-gradient(200px circle at var(--wx,50%) var(--wy,50%),
+    rgba(233,220,192,.16) 0%,rgba(233,220,192,.06) 42%,transparent 72%);
+}
+
+/* 悬停反馈：节点放大一点、标签浮起 */
+.mtn-node.is-hot .dot{transform:scale(1.25);box-shadow:0 0 0 8px rgba(156,58,44,.12)}
+.mtn-node .dot{transition:transform .25s ease,box-shadow .25s ease,background .25s}
+.mtn-node.is-hot .nlabel{color:var(--cinnabar);border-color:var(--cinnabar)}
+
+/* 减少动效：全部退回静态 */
+@media (prefers-reduced-motion:reduce){
+  #inkLayer{display:none}
+  html.ink-cursor,html.ink-cursor *{cursor:auto!important}
+  .wash::after{display:none}
+}
+/* ============================================================
+   打印 / 另存 PDF
+   ============================================================ */
+@media print{
+  nav,.hero,.foot,#veil,#toast,.leave,#musicBtn,#inkLayer,.edit-hint,.add-btn,.mini-add,.del-btn,.mini-del{display:none!important}
+  body{background:#fff;color:#222}
+  body::before{display:none}
+  .section{padding:18px 0;break-inside:avoid}
+  .section:nth-child(even){background:transparent}
+  .info-card,.edu-card,.cert-card,.contact-item,.tag{background:#fff;border-color:#ccc}
+  .bar{border-color:#ccc;background:#eee}
+  .tl-dot{border-color:#fff}
+}
+</style>
+</head>
+<body>
+
+<!-- 顶部导航 -->
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="javascript:void(0)"><span class="seal">序</span><span>个人简历</span></a>
+    <div class="nav-links">
+      <a href="#sec-about" data-sec="about">基本信息</a>
+      <a href="#sec-edu" data-sec="edu">求学</a>
+      <a href="#sec-exp" data-sec="exp">行迹</a>
+      <a href="#sec-skills" data-sec="skills">技艺</a>
+      <a href="#sec-certs" data-sec="certs">荣誉</a>
+      <a href="#sec-contact" data-sec="contact">传书</a>
+    </div>
+    <div class="nav-actions">
+      <button class="icon-btn" id="musicBtn" title="古琴《山居吟》">🎵</button>
+      <button class="icon-btn" id="themeBtn" title="切换宣纸 / 墨夜">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<!-- 首屏 · 山水画卷 -->
+<header class="hero" id="hero">
+  <div class="hero-bg"></div>
+
+  <!-- 可拨弄云层 -->
+  <div class="cloud c1"><span class="c3"></span></div>
+  <div class="cloud c2"><span class="c3"></span></div>
+  <div class="cloud c3"><span class="c3"></span></div>
+
+  <div class="hero-inner">
+    <div class="avatar" id="avatar"></div>
+    <div class="hero-kicker">个 人 简 历</div>
+    <div class="hero-name" id="heroName"></div>
+    <div class="hero-zi" id="heroZi"></div>
+    <div class="hero-tags" id="heroTags"></div>
+  </div>
+
+  <div class="motto" id="motto"></div>
+
+  <!-- 山头节点：对应六大卷 -->
+  <button class="mtn-node" data-sec="about"   style="left:13%;top:42%"><span class="dot"></span><span class="nlabel">基本信息</span></button>
+  <button class="mtn-node" data-sec="edu"     style="left:30%;top:33%"><span class="dot"></span><span class="nlabel">求学</span></button>
+  <button class="mtn-node" data-sec="exp"     style="left:50%;top:19%"><span class="dot"></span><span class="nlabel">行迹</span></button>
+  <button class="mtn-node" data-sec="skills"  style="left:70%;top:33%"><span class="dot"></span><span class="nlabel">技艺</span></button>
+  <button class="mtn-node" data-sec="certs"   style="left:87%;top:42%"><span class="dot"></span><span class="nlabel">荣誉</span></button>
+  <button class="mtn-node" data-sec="contact" style="left:15%;top:72%"><span class="dot"></span><span class="nlabel">传书</span></button>
+
+  <div class="hero-hint">择一山而入 · 或拨云远眺</div>
+</header>
+
+<main>
+  <section class="section" id="sec-about">
+    <div class="wrap">
+      <div class="sec-head"><h2>基本信息</h2><div class="sub">个人信息 · 眉目梗概</div></div>
+      <div class="info-grid" id="box-about"></div>
+      <div class="intro" id="box-intro"></div>
+    </div>
+  </section>
+
+  <section class="section" id="sec-edu">
+    <div class="wrap">
+      <div class="sec-head"><h2>求 学</h2><div class="sub">学校专业 · 学业所成</div></div>
+      <div class="edu-list" id="box-edu"></div>
+    </div>
+  </section>
+
+  <section class="section" id="sec-exp">
+    <div class="wrap">
+      <div class="sec-head"><h2>行 迹</h2><div class="sub">项目实践 · 实习工作</div></div>
+      <div class="timeline" id="box-exp"></div>
+    </div>
+  </section>
+
+  <section class="section" id="sec-skills">
+    <div class="wrap">
+      <div class="sec-head"><h2>技 艺</h2><div class="sub">所学所能 · 一技一得</div></div>
+      <div id="box-skills"></div>
+    </div>
+  </section>
+
+  <section class="section" id="sec-certs">
+    <div class="wrap">
+      <div class="sec-head"><h2>荣 誉</h2><div class="sub">证书奖项 · 可附影像</div></div>
+      <div class="cert-grid" id="box-certs"></div>
+    </div>
+  </section>
+
+  <section class="section" id="sec-contact">
+    <div class="wrap">
+      <div class="sec-head"><h2>传 书</h2><div class="sub">鸿雁往来 · 尺素相通</div></div>
+      <div class="contact-grid" id="box-contact"></div>
+      <div class="leave">
+        <textarea id="leaveText" placeholder="留几句言，如寄一纸书信……（仅在本机展示，不会上传）"></textarea>
+        <div class="row">
+          <span class="hint" id="leaveHint">信笺仅存于当前页面，刷新即散。</span>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn-ghost" id="printBtn">打印 / 存为 PDF</button>
+            <button class="btn-ghost" id="sendBtn">投 笺</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="foot">—— 落霞与孤鹜齐飞，秋水共长天一色 ——</div>
+
+<!-- 转场遮罩 -->
+<div id="veil" aria-hidden="true">
+  <div class="veil-base"></div>
+  <div class="veil-mist"></div>
+  <div class="veil-mount vm-back">
+    <svg viewBox="0 0 1440 300" preserveAspectRatio="none"><path d="M0,220 L180,120 L360,210 L560,100 L780,220 L1000,130 L1220,220 L1440,150 L1440,300 L0,300 Z" fill="#4f6b73"/></svg>
+  </div>
+  <div class="veil-mount vm-front">
+    <svg viewBox="0 0 1440 300" preserveAspectRatio="none"><path d="M0,250 L240,170 L480,255 L720,180 L960,260 L1200,190 L1440,255 L1440,300 L0,300 Z" fill="#26323a"/></svg>
+  </div>
+  <div class="veil-title" id="veilTitle"></div>
+</div>
+
+<div id="toast"></div>
+<canvas id="inkLayer" aria-hidden="true"></canvas>
+
+<script>
+/* ============================================================================
+   ★★★ 资 料 编 辑 区 ★★★
+   只改下面这个 PROFILE 对象，页面自动重排，无需动 HTML。
+   · 任何以 [ ] 结尾的数组，都是「可插入列表」：
+     在数组末尾照格式追加一条 {} 对象，就会多出一张卡片 / 一条时间轴。
+   · 照片、证书图：把图片放进 assets/ 目录，再把空字符串 "" 换成
+     形如 "assets/photo.jpg" 的路径即可；留空则显示占位框。
+   ========================================================================== */
+const PROFILE = {
+
+  /* ---------- 首屏：姓名 / 照片 / 标签 ---------- */
+  hero: {
+    name: "林文昭",
+    zi: "字 明远 · 号 北窗客",
+    photo: "",                                  /* 例："assets/photo.jpg" */
+    tags: ["工科在读", "机械制图", "健身塑形", "数码硬件", "国风爱好者"],
+    motto: "老当益壮，宁移白首之心；穷且益坚，不坠青云之志。"  /* 首屏题记，留空则不显示 */
+  },
+
+  /* ---------- 卷一名刺：个人信息（可增删条目） ---------- */
+  info: [
+    { icon: "🪪", label: "姓 名", value: "林文昭", sub: "字明远，号北窗客" },
+    { icon: "🎓", label: "求职意向", value: "智能制造 / 机械结构方向", sub: "实习 · 可随时到岗" },
+    { icon: "📱", label: "联系电话", value: "138-XXXX-XXXX", sub: "微信同号" },
+    { icon: "✉️", label: "电子邮箱", value: "example@mail.com", sub: "" },
+    { icon: "📍", label: "所在城市", value: "河北 · 邯郸", sub: "可接受津京冀外派" },
+    { icon: "🎂", label: "出生年月", value: "2007.XX", sub: "" },
+    { icon: "🏳️", label: "政治面貌", value: "共青团员", sub: "" },
+    { icon: "🗣️", label: "语 言", value: "普通话（二级甲等）", sub: "英语 CET-4 备考中" }
+  ],
+  intro: "智能制造专业本科在读，机械制图与工程力学基础扎实，能独立完成零件测绘与三维建模入门任务；同时具备文档排版、数据整理与团队协作能力。做事偏沉稳，习惯把任务拆细、按节点推进；课余坚持训练与阅读，愿从工程实践一线做起，长期深耕制造领域。",
+
+  /* ---------- 卷二求学：教育背景（可多条） ---------- */
+  education: [
+    {
+      school: "某工科院校",
+      major: "智能制造工程",
+      degree: "本科 · 全日制",
+      time: "2026.09 — 2030.06",
+      tags: ["主修 GPA 3.X / 4.0", "专业排名 X/XX", "已修 12 门专业课"],
+      points: [
+        "主修课程：机械制图、工程力学、电工电子技术、工程材料、C 语言程序设计、高等数学。",
+        "课程设计：《减速器测绘与装配图绘制》独立完成零件图 8 张、装配图 1 张，图纸一次通过审核。",
+        "在班级担任学习委员，负责作业收缴与课程资料整理，服务 40 余名同学。"
+      ]
+    }
+    /* 继续追加示例：
+    , {
+      school: "XX 中学",
+      major: "理科实验班",
+      degree: "高中",
+      time: "2023.09 — 2026.06",
+      tags: ["高考 493 分", "物理课代表"],
+      points: ["获校级三好学生 2 次。"]
+    }
+    */
+  ],
+
+  /* ---------- 卷三行迹：项目 / 实习 / 工作经历（可多条，量化优先） ---------- */
+  experience: [
+    {
+      title: "机械制图课程设计 · 减速器测绘",
+      org: "某工科院校 · 课程项目",
+      time: "2026.11 — 2026.12",
+      points: [
+        "独立完成 <b>8 张零件图 + 1 张装配图</b>，全部标注符合国标，一次通过指导教师审核。",
+        "使用 SolidWorks 建立三维模型，装配干涉检查 <b>0 处</b>，出图效率较手绘提升约 <b>40%</b>。"
+      ]
+    },
+    {
+      title: "技术社团 · 硬件维护志愿岗",
+      org: "校计算机协会",
+      time: "2026.10 — 至今",
+      points: [
+        "累计为同学检修笔记本 <b>30+ 台</b>，处理散热清灰、系统重装、驱动异常等常见问题。",
+        "整理《笔记本常见故障速查表》1 份，被社团作为新人培训资料使用。"
+      ]
+    },
+    {
+      title: "军训 · 连队标兵",
+      org: "2026 级新生军训",
+      time: "2026.09",
+      points: [
+        "完成 <b>14 天</b> 全勤训练，获评连队「训练标兵」。",
+        "负责班排队列动作示范与考勤统计，协助教官完成结训汇演编排。"
+      ]
+    }
+    /* 追加格式同上；若为正式实习，把 title 写岗位、org 写公司即可。 */
+  ],
+
+  /* ---------- 卷四技艺：技能分组（分组、条目均可增删） ---------- */
+  skillGroups: [
+    { title: "专业根基", bars: [
+      { name: "机械制图 / 工程图学", pct: 72 },
+      { name: "工程力学基础", pct: 60 },
+      { name: "电工电子基础", pct: 55 }
+    ], tags: ["CAD 识图", "三维建模入门", "公差配合", "工程材料"] },
+
+    { title: "软件与工具", bars: [
+      { name: "SolidWorks", pct: 55 },
+      { name: "AutoCAD", pct: 65 },
+      { name: "C 语言", pct: 50 },
+      { name: "Office / 文档排版", pct: 78 }
+    ], tags: ["Excel 函数", "PPT 演示", "Python 入门", "信息检索"] },
+
+    { title: "综合素养", bars: [
+      { name: "自律与执行力", pct: 82 },
+      { name: "表达与协作", pct: 66 },
+      { name: "学习能力", pct: 75 }
+    ], tags: ["写作", "演讲", "团队协作", "复盘总结"] }
+  ],
+
+  /* ---------- 卷五荣誉：证书 / 奖项（可多条，支持配图） ---------- */
+  certs: [
+    {
+      name: "全国大学生英语四级（CET-4）",
+      org: "教育部教育考试院",
+      time: "2026.12 报考",
+      no: "",
+      img: "",                    /* 例："assets/cert-cet4.jpg" */
+      badge: "备考中"
+    },
+    {
+      name: "全国计算机等级考试 二级（C 语言）",
+      org: "教育部教育考试院",
+      time: "计划 2027.03",
+      no: "",
+      img: "",
+      badge: "计划中"
+    },
+    {
+      name: "机动车驾驶证 C1",
+      org: "河北省公安厅交管局",
+      time: "2026.08 取得",
+      no: "证号 XXXXXXXXXX",
+      img: "",
+      badge: "已取得"
+    },
+    {
+      name: "校级「训练标兵」",
+      org: "2026 级新生军训团",
+      time: "2026.09",
+      no: "",
+      img: "",
+      badge: "已获得"
+    }
+    /* 追加一条证书：复制上面任意 {}，改字段即可；把 img 指到图片就显示缩略图。 */
+  ],
+
+  /* ---------- 卷六传书：联系方式（可增删） ---------- */
+  contacts: [
+    { icon: "✉️", label: "电子邮箱", value: "example@mail.com" },
+    { icon: "📱", label: "联系电话", value: "138-XXXX-XXXX" },
+    { icon: "💬", label: "微 信", value: "wechat_id_example" },
+    { icon: "🎮", label: "社交账号", value: "B站 / 游戏 ID：示例昵称" }
+  ]
+};
+
+/* ============================================================================
+   渲染 + 就地编辑引擎
+   —— 所有文字点一下就能改，照片/证书点一下选图，改动自动存在本机浏览器
+   ========================================================================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s);
+
+const STORE_KEY = "twg.resume.v1";
+const clone = o => JSON.parse(JSON.stringify(o));
+const DEFAULTS = clone(PROFILE);
+
+function loadData(){
+  try{
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return clone(DEFAULTS);
+    const d = JSON.parse(raw);
+    return (d && d.hero) ? d : clone(DEFAULTS);
+  }catch(e){ return clone(DEFAULTS); }
+}
+let DATA = loadData();
+
+function save(){
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(DATA)); return true; }
+  catch(e){ if (window.showToast) showToast("本机存储已满，图片可能过大"); return false; }
+}
+
+function getPath(obj, path){
+  return path.split(".").reduce((o, k) => (o == null ? o : o[k]), obj);
+}
+function setPath(obj, path, val){
+  const ks = path.split("."); const last = ks.pop();
+  let t = obj;
+  for (const k of ks){ if (t[k] == null) t[k] = {}; t = t[k]; }
+  t[last] = val;
+}
+
+/* 可编辑文本节点 */
+function ed(path, cls){
+  const v = getPath(DATA, path);
+  return `<span class="ed ${cls || ""}" data-path="${path}">${esc(v)}</span>`;
+}
+function edr(path, cls){                      /* 允许内联 <b> 的富文本 */
+  const v = getPath(DATA, path);
+  return `<span class="ed ${cls || ""}" data-path="${path}">${v == null ? "" : v}</span>`;
+}
+const delBtn = path => `<button class="del-btn" data-del="${path}" title="删除这一条">✕</button>`;
+const addBtn = (path, text) => `<div class="add-bar"><button class="add-btn" data-add="${path}">＋ ${text}</button></div>`;
+
+/* ---------------------------------- 首屏 --------------------------------- */
+function renderHero(){
+  $("heroName").dataset.path = "hero.name";
+  $("heroZi").dataset.path   = "hero.zi";
+  $("heroName").textContent  = DATA.hero.name;
+  $("heroZi").textContent    = DATA.hero.zi;
+
+  const av = $("avatar");
+  av.dataset.img = "hero.photo";
+  av.title = DATA.hero.photo ? "点击更换照片" : "点击上传照片";
+  if (DATA.hero.photo){
+    av.innerHTML = `<img src="${esc(DATA.hero.photo)}" alt="${esc(DATA.hero.name)}">`;
+  } else {
+    av.innerHTML = "照片位<br>待替换";
+  }
+
+  $("heroTags").innerHTML = (DATA.hero.tags || [])
+    .map((t, i) => `<span class="ed" data-path="hero.tags.${i}">${esc(t)}</span>`).join("");
+
+  $("motto").dataset.path = "hero.motto";
+  $("motto").textContent  = DATA.hero.motto || "";
+}
+
+/* --------------------------------- 名刺 ---------------------------------- */
+function renderAbout(){
+  $("box-about").innerHTML = DATA.info.map((i, n) => `
+  <div class="info-card">
+    ${delBtn("info." + n)}
+    <div class="ic-icon">${ed("info." + n + ".icon")}</div>
+    <div>
+      <div class="ic-label">${ed("info." + n + ".label")}</div>
+      <div class="ic-value">${ed("info." + n + ".value")}</div>
+      <div class="ic-sub">${ed("info." + n + ".sub")}</div>
+    </div>
+  </div>`).join("") + addBtn("info", "添加一条个人信息");
+
+  $("box-intro").innerHTML = ed("intro", "intro-text");
+}
+
+/* --------------------------------- 求学 ---------------------------------- */
+function renderEdu(){
+  $("box-edu").innerHTML = DATA.education.map((e, n) => `
+  <div class="edu-card">
+    ${delBtn("education." + n)}
+    <div class="edu-top">
+      <div>
+        <div class="edu-school">${ed("education." + n + ".school")}</div>
+        <div class="edu-major">${ed("education." + n + ".major")} · ${ed("education." + n + ".degree")}</div>
+      </div>
+      <div class="edu-time">${ed("education." + n + ".time")}</div>
+    </div>
+    <div class="edu-tags">${(e.tags || []).map((t, j) =>
+      `<span>${ed("education." + n + ".tags." + j)}</span>`).join("")}
+      <button class="mini-add" data-add="education.${n}.tags" title="加一个标签">＋</button></div>
+    <ul class="edu-points">${(e.points || []).map((p, j) =>
+      `<li>${edr("education." + n + ".points." + j)}${miniDel("education." + n + ".points." + j)}</li>`).join("")}</ul>
+    <div class="add-bar inner"><button class="add-btn" data-add="education.${n}.points">＋ 添加一条要点</button></div>
+  </div>`).join("") + addBtn("education", "添加一段求学经历");
+}
+
+/* --------------------------------- 行迹 ---------------------------------- */
+function renderExp(){
+  $("box-exp").innerHTML = DATA.experience.map((x, n) => `
+  <div class="tl-item">
+    <span class="tl-dot"></span>
+    <div class="tl-card">
+      ${delBtn("experience." + n)}
+      <div class="tl-head">
+        <div>
+          <div class="tl-title">${ed("experience." + n + ".title")}</div>
+          <div class="tl-org">${ed("experience." + n + ".org")}</div>
+        </div>
+        <div class="tl-time">${ed("experience." + n + ".time")}</div>
+      </div>
+      <ul class="tl-points">${(x.points || []).map((p, j) =>
+        `<li>${edr("experience." + n + ".points." + j)}${miniDel("experience." + n + ".points." + j)}</li>`).join("")}</ul>
+      <div class="add-bar inner"><button class="add-btn" data-add="experience.${n}.points">＋ 添加一条要点</button></div>
+    </div>
+  </div>`).join("") + addBtn("experience", "添加一段经历");
+}
+
+/* --------------------------------- 技艺 ---------------------------------- */
+function renderSkills(){
+  $("box-skills").innerHTML = DATA.skillGroups.map((g, n) => `
+  <div class="skill-block">
+    ${delBtn("skillGroups." + n)}
+    <h3>${ed("skillGroups." + n + ".title")}</h3>
+    ${g.bars.map((b, j) => `
+      <div class="skill-row">
+        <div class="top"><span>${ed("skillGroups." + n + ".bars." + j + ".name")}</span>
+          <span class="pct">${ed("skillGroups." + n + ".bars." + j + ".pct")}%</span></div>
+        <div class="bar"><i style="width:${Math.max(0, Math.min(100, Number(b.pct) || 0))}%"></i></div>
+        ${miniDel("skillGroups." + n + ".bars." + j)}
+      </div>`).join("")}
+    <div class="add-bar inner"><button class="add-btn" data-add="skillGroups.${n}.bars">＋ 添加技能项</button></div>
+    <div class="tag-cloud">${(g.tags || []).map((t, j) =>
+      `<span class="tag">${ed("skillGroups." + n + ".tags." + j)}</span>`).join("")}
+      <button class="mini-add" data-add="skillGroups.${n}.tags" title="加一个标签">＋</button></div>
+  </div>`).join("") + addBtn("skillGroups", "添加一组技能");
+}
+
+/* --------------------------------- 荣誉 ---------------------------------- */
+function renderCerts(){
+  $("box-certs").innerHTML = DATA.certs.map((c, n) => `
+  <div class="cert-card">
+    ${delBtn("certs." + n)}
+    <div class="cert-img" data-img="certs.${n}.img" title="点击插入/更换证书照片">
+      ${c.img
+        ? `<img src="${esc(c.img)}" alt="${esc(c.name)}">`
+        : "证书图<br>点击插入"}
+    </div>
+    <div class="cert-body">
+      <div class="cert-name">${ed("certs." + n + ".name")}</div>
+      <div class="cert-org">${ed("certs." + n + ".org")}</div>
+      <div class="cert-meta"><span>${ed("certs." + n + ".time")}</span><span>${ed("certs." + n + ".no")}</span></div>
+      <span class="cert-badge">${ed("certs." + n + ".badge")}</span>
+    </div>
+  </div>`).join("") + addBtn("certs", "添加一张证书");
+}
+
+/* --------------------------------- 传书 ---------------------------------- */
+function renderContacts(){
+  $("box-contact").innerHTML = DATA.contacts.map((c, n) => `
+  <div class="contact-item">
+    ${delBtn("contacts." + n)}
+    <div class="ci-icon">${ed("contacts." + n + ".icon")}</div>
+    <div><div class="ci-label">${ed("contacts." + n + ".label")}</div>
+      <div class="ci-value">${ed("contacts." + n + ".value")}</div></div>
+    <button class="copy-btn" data-copy="${esc(c.value)}">复制</button>
+  </div>`).join("") + addBtn("contacts", "添加一条联系方式");
+}
+
+function miniDel(path){ return `<button class="mini-del" data-del="${path}" title="删除">✕</button>`; }
+
+function renderAll(){
+  renderHero(); renderAbout(); renderEdu();
+  renderExp(); renderSkills(); renderCerts(); renderContacts();
+}
+renderAll();
+
+/* ------------------------------ 就地编辑 -------------------------------- */
+let editingEl = null;
+
+function startEdit(el){
+  if (el.isContentEditable) return;
+  editingEl = el;
+  el.dataset.raw = el.innerHTML;
+  try { el.contentEditable = "plaintext-only"; } catch(e){}
+  if (!el.isContentEditable) el.contentEditable = "true";
+  el.classList.add("editing");
+  el.focus();
+  const r = document.createRange();
+  r.selectNodeContents(el);
+  const s = window.getSelection();
+  s.removeAllRanges(); s.addRange(r);
+}
+
+function commitEdit(el, cancel){
+  if (!el || !el.isContentEditable) return;
+  el.contentEditable = "false";
+  el.classList.remove("editing");
+  if (cancel){ el.innerHTML = el.dataset.raw || ""; return; }
+
+  const path = el.dataset.path;
+  const val  = (el.innerText || "").replace(/\u00a0/g, " ").trim();
+  const old  = String(getPath(DATA, path) == null ? "" : getPath(DATA, path));
+  if (val !== old){
+    const isPct = /\.pct$/.test(path);
+    setPath(DATA, path, isPct ? (Number(val.replace(/[^\d.]/g, "")) || 0) : val);
+    save();
+    renderAll();
+  }
+}
+
+document.addEventListener("keydown", e => {
+  if (!editingEl) return;
+  if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); editingEl.blur(); }
+  if (e.key === "Escape"){ e.preventDefault(); const el = editingEl; editingEl = null; commitEdit(el, true); }
+});
+
+document.addEventListener("focusout", e => {
+  if (editingEl && e.target === editingEl){
+    const el = editingEl; editingEl = null;
+    commitEdit(el, false);
+  }
+});
+
+/* -------------------------------- 增删条目 ------------------------------- */
+const TEMPLATE = {
+  info:         () => ({ icon: "✨", label: "标签", value: "点此编辑", sub: "" }),
+  education:    () => ({ school: "学校名称", major: "专业方向", degree: "本科 · 全日制",
+                         time: "20XX.09 — 20XX.06", tags: ["标签"], points: ["点击编辑这条内容"] }),
+  experience:   () => ({ title: "经历标题", org: "组织 / 公司", time: "20XX.XX — 20XX.XX",
+                         points: ["点击编辑，尽量写清做了什么、结果如何"] }),
+  skillGroups:  () => ({ title: "新分组", bars: [{ name: "技能项", pct: 60 }], tags: ["标签"] }),
+  certs:        () => ({ name: "证书名称", org: "颁发机构", time: "20XX.XX", no: "", img: "", badge: "待补充" }),
+  contacts:     () => ({ icon: "✉️", label: "联系方式", value: "点此编辑" }),
+  bars:         () => ({ name: "新技能", pct: 60 }),
+  points:       () => "点击编辑这条内容",
+  tags:         () => "新标签"
+};
+
+function addTo(path){
+  const ks = path.split(".");
+  const key = ks[ks.length - 1];
+  const target = getPath(DATA, path);
+  const make = TEMPLATE[key] || (() => "点此编辑");
+  if (Array.isArray(target)) target.push(make());
+  else showToast("这一项不支持添加");
+  save(); renderAll();
+}
+
+function delFrom(path){
+  const ks = path.split(".");
+  const idx = Number(ks.pop());
+  const arr = getPath(DATA, ks.join("."));
+  if (Array.isArray(arr) && !isNaN(idx)) arr.splice(idx, 1);
+  save(); renderAll();
+}
+
+/* -------------------------------- 插图 ---------------------------------- */
+function pickImage(){
+  return new Promise(resolve => {
+    const inp = document.createElement("input");
+    inp.type = "file"; inp.accept = "image/*"; inp.style.display = "none";
+    document.body.appendChild(inp);
+    inp.addEventListener("change", () => {
+      const f = inp.files && inp.files[0];
+      inp.remove();
+      if (!f) return resolve(null);
+      const fr = new FileReader();
+      fr.onload = () => {
+        const im = new Image();
+        im.onload = () => resolve(shrinkImage(im, 1100, f.type));
+        im.onerror = () => resolve(null);
+        im.src = fr.result;
+      };
+      fr.readAsDataURL(f);
+    });
+    inp.click();
+  });
+}
+
+function shrinkImage(img, max, type){
+  const s = Math.min(1, max / Math.max(img.width, img.height));
+  const c = document.createElement("canvas");
+  c.width  = Math.round(img.width * s);
+  c.height = Math.round(img.height * s);
+  const x = c.getContext("2d");
+  x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+  x.drawImage(img, 0, 0, c.width, c.height);
+  const png = /png/i.test(type) && c.width * c.height < 500000;   /* 小图留透明 */
+  return c.toDataURL(png ? "image/png" : "image/jpeg", 0.86);
+}
+
+/* ------------------------------ 统一点击入口 ----------------------------- */
+document.addEventListener("click", async e => {
+  const del = e.target.closest("[data-del]");
+  if (del){ e.preventDefault(); delFrom(del.dataset.del); return; }
+
+  const add = e.target.closest("[data-add]");
+  if (add){ e.preventDefault(); addTo(add.dataset.add); return; }
+
+  const pic = e.target.closest("[data-img]");
+  if (pic){
+    e.preventDefault();
+    /* 已有图：Alt / 右键菜单式地再点一次可换，直接点即选新图 */
+    const data = await pickImage();
+    if (data){
+      setPath(DATA, pic.dataset.img, data);
+      if (save()) showToast("照片已插入，并保存在本机");
+      renderAll();
+    }
+    return;
+  }
+
+  const el = e.target.closest("[data-path]");
+  if (el && !el.isContentEditable){ e.preventDefault(); startEdit(el); }
+});
+
+/* ------------------------------- 编辑提示条 ------------------------------ */
+(function bootHint(){
+  const bar = document.createElement("div");
+  bar.className = "edit-hint";
+  bar.innerHTML = `<span>点击任意文字即可修改 · 点照片可上传 · 自动保存在本机</span>
+    <button class="hint-btn" id="resetBtn">恢复默认</button>`;
+  document.body.appendChild(bar);
+  $("resetBtn").addEventListener("click", () => {
+    if (!confirm("恢复为初始示例内容？本机保存的修改将被清除。")) return;
+    localStorage.removeItem(STORE_KEY);
+    DATA = clone(DEFAULTS);
+    renderAll();
+    showToast("已恢复默认内容");
+  });
+})();
+/* ============================================================================
+   交互：转场 / 节点 / 云层 / 主题 / 音乐 / 复制 / 打印
+   ========================================================================== */
+const toast = $("toast");
+function showToast(msg){ toast.textContent = msg; toast.classList.add("show"); setTimeout(()=>toast.classList.remove("show"),1800); }
+
+let transiting = false;
+const veil = $("veil"), veilTitle = $("veilTitle");
+function openVeil(title, cb){
+  if (transiting) return; transiting = true;
+  veilTitle.textContent = title || ""; veil.classList.add("on");
+  setTimeout(()=>{ cb && cb(); }, 380);
+  setTimeout(()=>{ veil.classList.remove("on"); transiting = false; }, 900);
+}
+
+const SEC_TITLE = { about:"基本信息", edu:"求学", exp:"行迹", skills:"技艺", certs:"荣誉", contact:"传书" };
+function goSection(sec){
+  const el = $("sec-" + sec); if (!el) return;
+  if (transiting){                       /* 上一次转场未收尾：立刻定位，不吞点击 */
+    el.scrollIntoView({ behavior:"instant", block:"start" });
+    el.classList.add("hl");
+    setTimeout(()=>el.classList.remove("hl"), 1600);
+    return;
+  }
+  openVeil(SEC_TITLE[sec] || "山河运转", () => {
+    /* instant：转场瞬间完成定位，不被 CSS 平滑滚动拖长 */
+    el.scrollIntoView({ behavior:"instant", block:"start" });
+    el.classList.add("hl");
+    setTimeout(()=>el.classList.remove("hl"), 1600);
+  });
+}
+document.querySelectorAll(".mtn-node").forEach(n => n.addEventListener("click", () => goSection(n.dataset.sec)));
+document.querySelectorAll(".nav-links a").forEach(a => a.addEventListener("click", e => { e.preventDefault(); goSection(a.dataset.sec); }));
+document.querySelector(".brand")?.addEventListener("click", e => { e.preventDefault(); window.scrollTo({ top:0, behavior:"smooth" }); });
+
+/* 滚动高亮导航 */
+const secOrder = ["about","edu","exp","skills","certs","contact"];
+const navA = [...document.querySelectorAll(".nav-links a")];
+window.addEventListener("scroll", () => {
+  let cur = "about";
+  secOrder.forEach(k => { const el = $("sec-"+k); if (el && el.getBoundingClientRect().top <= 120) cur = k; });
+  navA.forEach(a => a.classList.toggle("on", a.dataset.sec === cur));
+}, { passive:true });
+
+/* 云层拖拽 */
+document.querySelectorAll(".cloud").forEach(c => {
+  let dx = 0, dy = 0, drag = false;
+  c.addEventListener("pointerdown", e => {
+    drag = true; c.classList.add("drag");
+    const r = c.getBoundingClientRect();
+    dx = e.clientX - r.left; dy = e.clientY - r.top;
+    c.style.left = r.left + "px"; c.style.top = r.top + "px";
+    c.setPointerCapture(e.pointerId);
+  });
+  c.addEventListener("pointermove", e => {
+    if (!drag) return;
+    c.style.left = Math.max(-40, Math.min(window.innerWidth - 90, e.clientX - dx)) + "px";
+    c.style.top  = Math.max(10, Math.min(window.innerHeight - 80, e.clientY - dy)) + "px";
+  });
+  const up = () => { drag = false; c.classList.remove("drag"); };
+  c.addEventListener("pointerup", up);
+  c.addEventListener("pointercancel", up);
+});
+
+/* 复制 / 投笺 / 打印 */
+document.body.addEventListener("click", e => {
+  const btn = e.target.closest(".copy-btn");
+  if (btn){
+    const val = btn.dataset.copy;
+    (navigator.clipboard ? navigator.clipboard.writeText(val) : Promise.reject())
+      .then(()=>showToast("已复制：" + val))
+      .catch(()=>{
+        const ta = document.createElement("textarea");
+        ta.value = val; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta);
+        showToast("已复制：" + val);
+      });
+  }
+  if (e.target.closest("#sendBtn")){
+    const v = $("leaveText").value.trim();
+    $("leaveHint").textContent = v ? "信笺已记于此刻（仅本机演示，未上传）。" : "纸上空空，可先留几句言。";
+    if (v) showToast("已投笺 ✦");
+  }
+  if (e.target.closest("#printBtn")){
+    showToast("准备打印，可在弹窗中选择「另存为 PDF」");
+    setTimeout(()=>window.print(), 300);
+  }
+});
+
+/* 主题 / 音乐 */
+$("themeBtn").addEventListener("click", () => {
+  const cur = document.documentElement.dataset.theme === "night" ? "" : "night";
+  document.documentElement.dataset.theme = cur;
+  $("themeBtn").textContent = cur === "night" ? "☀️" : "🌙";
+});
+const audio = new Audio("shanyin.mp3"); audio.loop = true; audio.volume = 0.5;
+let musicOn = false;
+$("musicBtn").addEventListener("click", () => {
+  musicOn = !musicOn;
+  if (musicOn){
+    audio.play().then(()=>{ $("musicBtn").textContent = "🎵"; })
+               .catch(()=>{ musicOn = false; showToast("琴音未能播放"); });
+  } else { audio.pause(); }
+  $("musicBtn").textContent = musicOn ? "🎵" : "🔇";
+});
+</script>
+
+<script>
+/* ============================================================================
+   水墨指针引擎
+   参考「光标实验室」的交互思路：定制指针 / 双向磁吸 / 悬停状态 / 点击反馈，
+   全部换成水墨语言——笔尖墨点、洇散拖尾、击水涟漪、卡片墨晕。
+   ========================================================================== */
+(function(){
+  const fine   = window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!fine || reduce) return;                     /* 触屏 / 减少动效：完全退回原生 */
+
+  const cvs = document.getElementById("inkLayer");
+  const ctx = cvs.getContext("2d");
+
+  let W = 0, H = 0, DPR = 1;
+  function resize(){
+    W = window.innerWidth; H = window.innerHeight;
+    DPR = Math.min(2, window.devicePixelRatio || 1);
+    /* 超大屏按像素预算下调，保证绘制不掉帧 */
+    while (W * H * DPR * DPR > 3.4e6 && DPR > 1) DPR -= 0.25;
+    cvs.width  = Math.floor(W * DPR);
+    cvs.height = Math.floor(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  document.documentElement.classList.add("ink-cursor");
+
+  function inkColor(){
+    const night = document.documentElement.dataset.theme === "night";
+    return night ? [236, 224, 196] : [36, 32, 26];
+  }
+
+  /* 笔尖状态 */
+  let px = W / 2, py = H / 2;      /* 平滑后的笔尖 */
+  let tx = px,  ty = py;           /* 真实指针 */
+  let down = false, hover = 0, hoverTarget = 0;
+
+  /* 墨点（拖尾 + 飞墨） */
+  /* 墨点（飞墨 / 残墨） */
+  const drops = [];
+  const MAX_DROPS = 60;
+
+  /* 笔锋轨迹：记录指针原始坐标，按距离取样，避免帧率影响笔迹长度 */
+  const trail = [];
+  const TRAIL_MAX = 24;
+  let lastBleed = 0;
+
+  window.addEventListener("pointermove", e => {
+    tx = e.clientX; ty = e.clientY;
+    const now = performance.now();
+    const dx = tx - px, dy = ty - py;
+    const speed = Math.hypot(dx, dy);
+
+    const last = trail[trail.length - 1];
+    if (!last || Math.hypot(tx - last.x, ty - last.y) > 2.6){
+      trail.push({ x: tx, y: ty, t: now, sp: speed });
+      if (trail.length > TRAIL_MAX) trail.shift();
+    } else {
+      last.t = now;                       /* 停笔时续命，让墨痕自然收尾 */
+    }
+
+    /* 快速移动时甩出零星墨点，像笔锋散墨 */
+    if (now - lastBleed > 52 && speed > 16){
+      drops.push({
+        x: tx + (Math.random() - .5) * 30,
+        y: ty + (Math.random() - .5) * 30,
+        r: 2.4 + Math.random() * 3.8,
+        grow: 0.45 + Math.random() * 0.45,
+        a: 0.05 + Math.random() * 0.05,
+        decay: 0.0045 + Math.random() * 0.003,
+        wob: Math.random() * Math.PI * 2
+      });
+      if (drops.length > MAX_DROPS) drops.shift();
+      lastBleed = now;
+    }
+  }, { passive: true });
+
+  /* 击水：双环 + 飞墨 */
+  const rings = [];
+  function splash(x, y){
+    rings.push({ x, y, r: 5, max: 68 + Math.random() * 26, a: 0.52, w: 2.1 });
+    rings.push({ x, y, r: 2, max: 108,                    a: 0.26, w: 1.0 });
+    for (let i = 0; i < 7; i++){
+      const ang = Math.random() * Math.PI * 2;
+      const sp  = 1.5 + Math.random() * 3.2;
+      drops.push({
+        x, y, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp,
+        r: 1.2 + Math.random() * 2.4, grow: 0.12, a: 0.4,
+        decay: 0.016, wob: 0, fly: true
+      });
+    }
+  }
+  window.addEventListener("pointerdown", e => { down = true; splash(e.clientX, e.clientY); });
+  window.addEventListener("pointerup",   () => { down = false; });
+  window.addEventListener("pointercancel", () => { down = false; });
+
+  /* 磁吸：节点 / 按钮 / 导航链接 */
+  const magEls = [...document.querySelectorAll(
+    ".mtn-node,.icon-btn,.btn-ghost,.copy-btn,.nav-links a,.brand"
+  )];
+  magEls.forEach(el => {
+    el.classList.add("mag");
+
+  });
+
+  function magnet(){
+    /* 只做命中判定（决定笔尖是否化成墨环），不移动元素 */
+    let anyNear = false;
+    for (const el of magEls){
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height) continue;
+      if (px >= r.left && px <= r.right && py >= r.top && py <= r.bottom){
+        anyNear = true;
+        break;
+      }
+    }
+    hoverTarget = anyNear ? 1 : 0;
+  }
+
+  /* 卡片墨晕跟随 */
+  document.querySelectorAll(
+    ".info-card,.edu-card,.cert-card,.contact-item,.tl-card,.tag,.hobby"
+  ).forEach(el => {
+    el.classList.add("wash");
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--wx", (e.clientX - r.left) + "px");
+      el.style.setProperty("--wy", (e.clientY - r.top) + "px");
+    });
+  });
+
+  /* 节点悬停加亮 */
+  document.querySelectorAll(".mtn-node").forEach(n => {
+    n.addEventListener("pointerenter", () => n.classList.add("is-hot"));
+    n.addEventListener("pointerleave", () => n.classList.remove("is-hot"));
+  });
+
+  /* ---- 绘制循环 ---- */
+  let dirty = true;
+  addEventListener("pointermove", () => { dirty = true; }, { passive: true });
+  addEventListener("pointerdown", () => { dirty = true; }, { passive: true });
+  function frame(){
+    try{
+    if (!dirty && !trail.length && !drops.length && !rings.length){
+      requestAnimationFrame(frame);
+      return;
+    }
+    dirty = true;
+    ctx.clearRect(0, 0, W, H);
+    const [r, g, b] = inkColor();
+
+    /* 笔尖严格贴着真实指针：看见的点就是点击点，避免误点 */
+    px = tx; py = ty;
+    hover += (hoverTarget - hover) * 0.16;
+
+    /* 笔锋：三遍由宽到窄描出，边沿自然虚化 */
+    const now = performance.now();
+    while (trail.length && now - trail[0].t > 420) trail.shift();
+    if (trail.length > 2){
+      const pts = trail.concat([{ x: tx, y: ty }]);
+      const n = pts.length - 1;
+      ctx.save();
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      const passes = [
+        { w: 2.1, a: 0.040 },
+        { w: 1.15, a: 0.085 },
+        { w: 0.5,  a: 0.150 }
+      ];
+      for (const ps of passes){
+        for (let i = 1; i <= n; i++){
+          const f = i / n;                                   /* 0 尾 → 1 头 */
+          ctx.strokeStyle = `rgba(${r},${g},${b},${ps.a * (0.30 + 0.70 * Math.pow(f, 0.7))})`;
+          /* 墨头落在指针上、向尾部收细 */
+          ctx.lineWidth = (1.8 + 8.4 * Math.pow(f, 0.55)) * ps.w;
+          ctx.beginPath();
+          ctx.moveTo(pts[i - 1].x, pts[i - 1].y);
+          ctx.lineTo(pts[i].x, pts[i].y);
+          ctx.stroke();
+        }
+      }
+      ctx.restore();
+    }
+
+    /* 洇散墨点 */
+    for (let i = drops.length - 1; i >= 0; i--){
+      const d = drops[i];
+      if (d.fly){
+        d.x += d.vx; d.y += d.vy;
+        d.vx *= 0.92; d.vy *= 0.92;
+        d.vy += 0.02;
+      }
+      d.r += d.grow;
+      d.a -= d.decay;
+      if (d.a <= 0.004){ drops.splice(i, 1); continue; }
+
+      const grad = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r);
+      grad.addColorStop(0,   `rgba(${r},${g},${b},${d.a})`);
+      grad.addColorStop(0.55,`rgba(${r},${g},${b},${d.a * 0.5})`);
+      grad.addColorStop(1,   `rgba(${r},${g},${b},0)`);
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill();
+
+      /* 偏一侧的副晕，让轮廓不规则、像墨在纸上洇开 */
+      const ox = Math.cos(d.wob + i) * d.r * 0.44;
+      const oy = Math.sin(d.wob * 1.3 + i) * d.r * 0.38;
+      const g2 = ctx.createRadialGradient(d.x + ox, d.y + oy, 0, d.x + ox, d.y + oy, d.r * 0.72);
+      g2.addColorStop(0, `rgba(${r},${g},${b},${d.a * 0.45})`);
+      g2.addColorStop(1, `rgba(${r},${g},${b},0)`);
+      ctx.fillStyle = g2;
+      ctx.beginPath(); ctx.arc(d.x + ox, d.y + oy, d.r * 0.72, 0, Math.PI * 2); ctx.fill();
+    }
+
+    /* 涟漪 */
+    for (let i = rings.length - 1; i >= 0; i--){
+      const rg = rings[i];
+      rg.r += (rg.max - rg.r) * 0.055 + 1.1;
+      rg.a *= 0.955;
+      if (rg.a <= 0.01){ rings.splice(i, 1); continue; }
+      ctx.strokeStyle = `rgba(${r},${g},${b},${rg.a * 0.3})`;
+      ctx.lineWidth = rg.w * 3.2;
+      ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r * 0.96, 0, Math.PI * 2); ctx.stroke();
+      ctx.strokeStyle = `rgba(${r},${g},${b},${rg.a})`;
+      ctx.lineWidth = rg.w;
+      ctx.beginPath(); ctx.arc(rg.x, rg.y, rg.r, 0, Math.PI * 2); ctx.stroke();
+    }
+
+/* 笔尖：平时是墨点，悬停到可点元素时收成一圈细墨环，不遮字 */
+    const tipR = 2.6 + (down ? 1.6 : 0);
+    const hov = Math.max(0, Math.min(1, hover));
+    const halo = ctx.createRadialGradient(px, py, 0, px, py, tipR * 4.2);
+    halo.addColorStop(0, `rgba(${r},${g},${b},${0.26 + hov * 0.08})`);
+    halo.addColorStop(1, `rgba(${r},${g},${b},0)`);
+    ctx.fillStyle = halo;
+    ctx.beginPath(); ctx.arc(px, py, tipR * 4.2, 0, Math.PI * 2); ctx.fill();
+
+    if (hov > 0.15){
+      /* 悬停：中间小点 + 外圈墨环 */
+      ctx.strokeStyle = `rgba(${r},${g},${b},${0.10 + 0.42 * hov})`;
+      ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.arc(px, py, 11 + 2 * hov, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = `rgba(${r},${g},${b},${0.84 * (1 - hov) + 0.5 * hov})`;
+      ctx.beginPath(); ctx.arc(px, py, tipR * (1 - 0.35 * hov), 0, Math.PI * 2); ctx.fill();
+    } else {
+      ctx.fillStyle = `rgba(${r},${g},${b},0.84)`;
+      ctx.beginPath(); ctx.arc(px, py, tipR, 0, Math.PI * 2); ctx.fill();
+    }
+
+    magnet();
+    dirty = false;
+    }catch(err){
+      /* 出任何异常都立刻交还原生光标，绝不留下“看不见鼠标又点不动”的状态 */
+      document.documentElement.classList.remove("ink-cursor");
+      ctx.clearRect(0, 0, W, H);
+      return;
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
